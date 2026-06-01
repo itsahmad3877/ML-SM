@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Wellness Analytics</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f4f6f9; padding-top: 30px; }
+        .card { border: none; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .header-banner { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; border-radius: 12px; padding: 30px; margin-bottom: 30px; }
+        .btn-primary { background-color: #1e3c72; border: none; }
+        .btn-primary:hover { background-color: #2a5298; }
+        .result-box { border-radius: 8px; font-weight: bold; text-align: center; font-size: 1.1rem; min-height: 50px; display: flex; align-items: center; justify-content: center; }
+    </style>
+</head>
+<body>
+
+<div class="container pb-5">
+    <div class="header-banner text-center">
+        <h1>Digital Wellness Analytics Platform</h1>
+        <p class="mb-0">Social Media User Behavior Predictive System — Part 2 Deployment</p>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card p-4 mb-4">
+                <h5 class="text-secondary mb-4">📝 Enter User Behavioral Attributes</h5>
+                <form id="predictionForm" class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Age</label>
+                        <input type="number" id="age" class="form-control" value="22" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Gender</label>
+                        <select id="gender" class="form-select">
+                            <option value="Male">Male</option>
+                            <option value="Female" selected>Female</option>
+                            <option value="Non-binary">Non-binary</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Country</label>
+                        <select id="country" class="form-select">
+                            <option value="Pakistan" selected>Pakistan</option>
+                            <option value="India">India</option>
+                            <option value="USA">USA</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Profession</label>
+                        <select id="profession" class="form-select">
+                            <option value="Student" selected>Student</option>
+                            <option value="Professional">Professional</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Primary Platform</label>
+                        <select id="primary_platform" class="form-select">
+                            <option value="Instagram" selected>Instagram</option>
+                            <option value="TikTok">TikTok</option>
+                            <option value="YouTube">YouTube</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Daily Log-in Sessions</label>
+                        <input type="number" id="sessions_per_day" class="form-control" value="6" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Avg Session Duration (Mins)</label>
+                        <input type="number" id="avg_session_duration_min" class="form-control" value="45" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Platforms Active Count</label>
+                        <input type="number" id="platforms_used_count" class="form-control" value="3" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Likes Per Day</label>
+                        <input type="number" id="likes_given_per_day" class="form-control" value="85" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Posts Per Week</label>
+                        <input type="number" id="posts_per_week" class="form-control" value="2" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Mental Health Score (1-10)</label>
+                        <input type="number" step="0.1" id="self_reported_mental_health_score" class="form-control" value="6.5" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Sleep Disruption</label>
+                        <select id="sleep_disruption" class="form-select">
+                            <option value="No impact">No impact</option>
+                            <option value="Mild impact" selected>Mild impact</option>
+                            <option value="Moderate impact">Moderate impact</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Peak Usage Time</label>
+                        <select id="peak_usage_time" class="form-select">
+                            <option value="Morning (6-10am)">Morning (6-10am)</option>
+                            <option value="Evening (4-8pm)" selected>Evening (4-8pm)</option>
+                            <option value="Night (8-12pm)">Night (8-12pm)</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Mood While Scrolling</label>
+                        <select id="mood_while_scrolling" class="form-select">
+                            <option value="Happy">Happy</option>
+                            <option value="Neutral" selected>Neutral</option>
+                            <option value="Bored">Bored</option>
+                        </select>
+                    </div>
+                    <div class="col-md-12">
+                        <label class="form-label">Preferred Device</label>
+                        <select id="preferred_device" class="form-select">
+                            <option value="Smartphone" selected>Smartphone</option>
+                            <option value="Laptop">Laptop</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12 mt-4 text-center">
+                        <button type="button" onclick="sendPredictionRequest('concern')" class="btn btn-primary px-4 me-2">Predict Concern Level</button>
+                        <button type="button" onclick="sendPredictionRequest('hours')" class="btn btn-success px-4">Forecast Screen Time Hours</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card p-4 mb-4 text-center">
+                <h5 class="text-secondary mb-3">Classification Result</h5>
+                <div id="classificationOutput" class="result-box bg-light text-muted">Awaiting Input...</div>
+            </div>
+            <div class="card p-4 text-center">
+                <h5 class="text-secondary mb-3">Regression Result</h5>
+                <div id="regressionOutput" class="result-box bg-light text-muted">Awaiting Input...</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 🌍 REPLACE THIS WITH YOUR LIVE RENDER CLOUD API SERVICE URL
+    const API_BASE_URL = "https://your-flask-api-name.onrender.com";
+
+    async function sendPredictionRequest(endpointType) {
+        const targetOutputElement = endpointType === 'concern' ? document.getElementById('classificationOutput') : document.getElementById('regressionOutput');
+        const endpointUrl = endpointType === 'concern' ? `${API_BASE_URL}/predict_concern` : `${API_BASE_URL}/predict_hours`;
+        
+        // Build JSON structure fields directly from web input references
+        const payloadData = {
+            age: parseFloat(document.getElementById('age').value),
+            gender: document.getElementById('gender').value,
+            country: document.getElementById('country').value,
+            profession: document.getElementById('profession').value,
+            primary_platform: document.getElementById('primary_platform').value,
+            platforms_used_count: parseFloat(document.getElementById('platforms_used_count').value),
+            sessions_per_day: parseFloat(document.getElementById('sessions_per_day').value),
+            avg_session_duration_min: parseFloat(document.getElementById('avg_session_duration_min').value),
+            preferred_device: document.getElementById('preferred_device').value,
+            likes_given_per_day: parseFloat(document.getElementById('likes_given_per_day').value),
+            posts_per_week: parseFloat(document.getElementById('posts_per_week').value),
+            self_reported_mental_health_score: parseFloat(document.getElementById('self_reported_mental_health_score').value),
+            sleep_disruption: document.getElementById('sleep_disruption').value,
+            peak_usage_time: document.getElementById('peak_usage_time').value,
+            mood_while_scrolling: document.getElementById('mood_while_scrolling').value
+        };
+
+        targetOutputElement.className = "result-box bg-warning text-dark";
+        targetOutputElement.innerText = "Processing Cloud Inference...";
+
+        try {
+            const response = await fetch(endpointUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payloadData)
+            });
+
+            const responseJson = await response.json();
+
+            if (responseJson.status === 'Success') {
+                if (endpointType === 'concern') {
+                    targetOutputElement.className = "result-box bg-primary text-white";
+                    targetOutputElement.innerText = "Concern: " + responseJson.prediction;
+                } else {
+                    targetOutputElement.className = "result-box bg-success text-white";
+                    targetOutputElement.innerText = responseJson.prediction + " Hours/Day";
+                }
+            } else {
+                targetOutputElement.className = "result-box bg-danger text-white";
+                targetOutputElement.innerText = "Error: " + responseJson.error;
+            }
+        } catch (networkError) {
+            targetOutputElement.className = "result-box bg-danger text-white";
+            targetOutputElement.innerText = "Cannot connect to server API.";
+            console.error(networkError);
+        }
+    }
+</script>
+</body>
+</html>
